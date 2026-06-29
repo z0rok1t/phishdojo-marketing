@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PhishDojo is the enterprise-grade phishing simulation and security awareness platform. Self-hosted, no per-seat pricing, and built to actually change employee behaviour.">
+  <meta name="keywords" content="phishing simulation, security awareness training, phishing platform, employee security training, KnowBe4 alternative">
+  <meta property="og:title" content="PhishDojo — Enterprise Phishing Simulation Platform">
+  <meta property="og:description" content="Turn your weakest link into your strongest defense. Enterprise-grade phishing simulations, automated training, and real-time analytics.">
+  <meta property="og:type" content="website">
+  <title>PhishDojo — Turn Your Weakest Link Into Your Strongest Defense</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5' } },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+      }}
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#05080f] text-slate-100 antialiased font-sans">
+
+<!-- ================================================================
+     NAVIGATION
+================================================================ -->
+<header id="main-nav" class="fixed top-0 inset-x-0 z-50 nav-blur transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-18">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">PhishDojo</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#features" class="nav-link">Platform</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#" class="btn-ghost btn-sm">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm">Get Started <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" aria-label="Menu">
+        <i data-lucide="menu" style="width:22px;height:22px;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden border-t border-white/5 bg-[#05080f]/95">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      <a href="#features" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Platform</a>
+      <a href="features.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Features</a>
+      <a href="pricing.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Pricing</a>
+      <a href="about.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">About</a>
+      <a href="contact.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Contact</a>
+      <div class="flex gap-3 mt-3 pt-3 border-t border-white/5">
+        <a href="#" class="btn-ghost btn-sm flex-1 justify-center">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden bg-grid">
+  <div class="bg-radial-hero absolute inset-0 pointer-events-none"></div>
+
+  <!-- Orbs -->
+  <div class="absolute top-1/3 left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:rgba(99,102,241,0.08);"></div>
+  <div class="absolute top-1/2 right-1/4 w-72 h-72 rounded-full blur-3xl pointer-events-none" style="background:rgba(139,92,246,0.07);"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: copy -->
+      <div>
+        <div class="fade-up">
+          <span class="badge mb-6 inline-flex">
+            <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
+            Enterprise Security Awareness Platform
+          </span>
+        </div>
+        <h1 class="fade-up delay-1 text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-white">
+          Turn Your Weakest Link Into Your
+          <span class="gradient-text"> Strongest Defense</span>
+        </h1>
+        <p class="fade-up delay-2 mt-6 text-lg sm:text-xl text-slate-400 leading-relaxed max-w-xl">
+          PhishDojo delivers enterprise-grade phishing simulations and automated security awareness training — at a fraction of the cost of KnowBe4 or Proofpoint. Self-hosted. Privacy-first. Devastatingly effective.
+        </p>
+
+        <div class="fade-up delay-3 mt-8 flex flex-wrap gap-4">
+          <a href="contact.html" class="btn-primary text-base px-6 py-3.5">
+            Start for Free
+            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+          </a>
+          <a href="#how-it-works" class="btn-ghost text-base px-6 py-3.5">
+            <i data-lucide="play-circle" style="width:18px;height:18px;"></i>
+            See How It Works
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="fade-up delay-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
+          <span class="flex items-center gap-1.5"><i data-lucide="server" style="width:14px;height:14px;color:#818cf8;"></i> Self-hosted</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="users" style="width:14px;height:14px;color:#818cf8;"></i> No per-seat pricing</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="shield-check" style="width:14px;height:14px;color:#818cf8;"></i> GDPR Ready</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="lock" style="width:14px;height:14px;color:#818cf8;"></i> Your data, your server</span>
+        </div>
+      </div>
+
+      <!-- Right: dashboard mockup -->
+      <div class="fade-up delay-2 float">
+        <div class="mockup-window">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#ff5f57;"></div>
+            <div class="mockup-dot" style="background:#febc2e;"></div>
+            <div class="mockup-dot" style="background:#28c840;"></div>
+            <div class="ml-3 text-xs text-slate-600 font-mono">phishdojo.yourcompany.com</div>
+          </div>
+          <!-- Fake dashboard UI -->
+          <div style="padding:20px;background:#0b0f19;">
+            <!-- Stat row -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:600;">Targets</div>
+                <div style="font-size:24px;font-weight:800;color:white;margin-top:6px;">247</div>
+                <div style="font-size:11px;color:#64748b;margin-top:2px;">Active recipients</div>
+              </div>
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:600;">Click Rate</div>
+                <div style="font-size:24px;font-weight:800;color:#fbbf24;margin-top:6px;">12.4%</div>
+                <div style="font-size:11px;color:#64748b;margin-top:2px;">↓ from 28.3%</div>
+              </div>
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:600;">Reported</div>
+                <div style="font-size:24px;font-weight:800;color:#34d399;margin-top:6px;">41</div>
+                <div style="font-size:11px;color:#64748b;margin-top:2px;">Correctly flagged</div>
+              </div>
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:600;">Resilience</div>
+                <div style="font-size:24px;font-weight:800;color:#818cf8;margin-top:6px;">78</div>
+                <div style="font-size:11px;color:#64748b;margin-top:2px;">↑ +14 this month</div>
+              </div>
+            </div>
+            <!-- Chart placeholder -->
+            <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px;margin-bottom:12px;">
+              <div style="font-size:12px;font-weight:600;color:#94a3b8;margin-bottom:12px;">Click Rate Trend — Q4 2024</div>
+              <div style="display:flex;align-items:flex-end;gap:6px;height:60px;">
+                <div style="flex:1;background:rgba(99,102,241,0.4);border-radius:3px 3px 0 0;height:85%;"></div>
+                <div style="flex:1;background:rgba(99,102,241,0.4);border-radius:3px 3px 0 0;height:72%;"></div>
+                <div style="flex:1;background:rgba(99,102,241,0.5);border-radius:3px 3px 0 0;height:90%;"></div>
+                <div style="flex:1;background:rgba(99,102,241,0.4);border-radius:3px 3px 0 0;height:65%;"></div>
+                <div style="flex:1;background:rgba(99,102,241,0.3);border-radius:3px 3px 0 0;height:55%;"></div>
+                <div style="flex:1;background:rgba(99,102,241,0.25);border-radius:3px 3px 0 0;height:42%;"></div>
+                <div style="flex:1;background:rgba(52,211,153,0.5);border-radius:3px 3px 0 0;height:30%;"></div>
+                <div style="flex:1;background:rgba(52,211,153,0.6);border-radius:3px 3px 0 0;height:22%;"></div>
+              </div>
+            </div>
+            <!-- Department row -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:11px;font-weight:600;color:#64748b;margin-bottom:10px;">Risk by Department</div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:3px;"><span>Finance</span><span style="color:#f87171;">38%</span></div><div class="risk-bar"><div class="risk-fill" style="width:38%;background:#f87171;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:3px;"><span>HR</span><span style="color:#fbbf24;">22%</span></div><div class="risk-bar"><div class="risk-fill" style="width:22%;background:#fbbf24;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:3px;"><span>Engineering</span><span style="color:#34d399;">9%</span></div><div class="risk-bar"><div class="risk-fill" style="width:9%;background:#34d399;"></div></div></div>
+                </div>
+              </div>
+              <div style="background:#0f1520;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <div style="font-size:11px;font-weight:600;color:#64748b;margin-bottom:10px;">Recent Activity</div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:6px;height:6px;border-radius:50%;background:#34d399;flex-shrink:0;"></div><span style="font-size:11px;color:#94a3b8;">alice@corp.com reported</span></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:6px;height:6px;border-radius:50%;background:#fbbf24;flex-shrink:0;"></div><span style="font-size:11px;color:#94a3b8;">bob@corp.com clicked link</span></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:6px;height:6px;border-radius:50%;background:#818cf8;flex-shrink:0;"></div><span style="font-size:11px;color:#94a3b8;">Training assigned → bob</span></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:6px;height:6px;border-radius:50%;background:#34d399;flex-shrink:0;"></div><span style="font-size:11px;color:#94a3b8;">carol@corp.com reported</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     TRUSTED BY (logo marquee)
+================================================================ -->
+<section class="py-14 section-divider-wrap overflow-hidden">
+  <div class="section-divider mb-14"></div>
+  <p class="fade-up text-center text-xs font-semibold uppercase tracking-widest text-slate-600 mb-8">Trusted by security teams at</p>
+  <div class="overflow-hidden">
+    <div class="marquee-track" style="gap:64px;padding:0 32px;">
+      <!-- Logos (SVG text placeholders — replace with real logos) -->
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Meridian Financial</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Nova Healthcare</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Apex Consulting</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Vertex Systems</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Orion Group</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Solaris Tech</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Nexus Capital</span>
+      <!-- Duplicate for infinite loop -->
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Meridian Financial</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Nova Healthcare</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Apex Consulting</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Vertex Systems</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Orion Group</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Solaris Tech</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.18);white-space:nowrap;">Nexus Capital</span>
+    </div>
+  </div>
+  <div class="section-divider mt-14"></div>
+</section>
+
+
+<!-- ================================================================
+     STATS
+================================================================ -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="fade-up">
+        <div class="stat-value gradient-text-brand">73%</div>
+        <div class="mt-2 text-sm text-slate-500 leading-relaxed">average reduction in click rate within<br>90 days of deployment</div>
+      </div>
+      <div class="fade-up delay-1">
+        <div class="stat-value gradient-text-brand">25+</div>
+        <div class="mt-2 text-sm text-slate-500 leading-relaxed">realistic phishing templates across<br>4 attack categories</div>
+      </div>
+      <div class="fade-up delay-2">
+        <div class="stat-value gradient-text-brand">100%</div>
+        <div class="mt-2 text-sm text-slate-500 leading-relaxed">self-hosted — your data never<br>leaves your infrastructure</div>
+      </div>
+      <div class="fade-up delay-3">
+        <div class="stat-value gradient-text-brand">10×</div>
+        <div class="mt-2 text-sm text-slate-500 leading-relaxed">lower cost than KnowBe4 or<br>Proofpoint Security Awareness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FEATURES OVERVIEW
+================================================================ -->
+<section id="features" class="py-24 bg-grid relative">
+  <div class="bg-radial-section absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="badge mb-4">Platform Capabilities</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4">
+        Everything a security team needs.<br>
+        <span class="gradient-text">Nothing they don't.</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-400 max-w-2xl mx-auto">
+        From sophisticated phishing simulations to automated training and gamified employee portals — PhishDojo covers the full security awareness lifecycle.
+      </p>
+    </div>
+
+    <!-- 3 hero features -->
+    <div class="grid lg:grid-cols-3 gap-6 mb-6">
+      <div class="fade-up card p-8 col-span-1">
+        <div class="feature-icon mb-5"><i data-lucide="target" style="width:22px;height:22px;"></i></div>
+        <h3 class="text-xl font-bold text-white mb-3">Realistic Phishing Campaigns</h3>
+        <p class="text-slate-400 leading-relaxed">Launch multi-department campaigns using 25+ built-in templates — credential harvesting, spear phishing, CEO fraud, and more. Schedule them to recur automatically.</p>
+        <a href="features.html#campaigns" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors">
+          Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+      <div class="fade-up delay-1 card p-8 col-span-1">
+        <div class="feature-icon emerald mb-5"><i data-lucide="bar-chart-3" style="width:22px;height:22px;"></i></div>
+        <h3 class="text-xl font-bold text-white mb-3">Real-time Risk Intelligence</h3>
+        <p class="text-slate-400 leading-relaxed">Dynamic risk scores update with every click, credential entry, and phishing report. Drill into department-level data, export board-ready PDFs, and track your organisation's resilience over time.</p>
+        <a href="features.html#analytics" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors">
+          Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+      <div class="fade-up delay-2 card p-8 col-span-1">
+        <div class="feature-icon sky mb-5"><i data-lucide="graduation-cap" style="width:22px;height:22px;"></i></div>
+        <h3 class="text-xl font-bold text-white mb-3">Automated Training Loop</h3>
+        <p class="text-slate-400 leading-relaxed">When someone clicks a simulated phishing link, PhishDojo instantly assigns them a targeted training module. The awareness loop closes automatically — no manual follow-up required.</p>
+        <a href="features.html#training" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors">
+          Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 secondary features -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="fade-up card p-6">
+        <div class="feature-icon violet mb-4" style="width:40px;height:40px;"><i data-lucide="user-check" style="width:18px;height:18px;"></i></div>
+        <h4 class="font-semibold text-white mb-2">Employee Portal</h4>
+        <p class="text-sm text-slate-500 leading-relaxed">Employees log in to see their risk score, training queue, and achievement badges — driving engagement and positive behaviour.</p>
+      </div>
+      <div class="fade-up delay-1 card p-6">
+        <div class="feature-icon amber mb-4" style="width:40px;height:40px;"><i data-lucide="repeat" style="width:18px;height:18px;"></i></div>
+        <h4 class="font-semibold text-white mb-2">Campaign Recurrence</h4>
+        <p class="text-sm text-slate-500 leading-relaxed">Set campaigns to repeat every 30, 60, or 90 days with optional template rotation. Fire-and-forget security awareness.</p>
+      </div>
+      <div class="fade-up delay-2 card p-6">
+        <div class="feature-icon rose mb-4" style="width:40px;height:40px;"><i data-lucide="flag" style="width:18px;height:18px;"></i></div>
+        <h4 class="font-semibold text-white mb-2">Report Button</h4>
+        <p class="text-sm text-slate-500 leading-relaxed">Every phishing email includes a "Report as Phishing" button. Employees who spot it get rewarded — building a culture of vigilance.</p>
+      </div>
+      <div class="fade-up delay-3 card p-6">
+        <div class="feature-icon mb-4" style="width:40px;height:40px;"><i data-lucide="file-down" style="width:18px;height:18px;"></i></div>
+        <h4 class="font-semibold text-white mb-2">Board-ready Reports</h4>
+        <p class="text-sm text-slate-500 leading-relaxed">One-click PDF exports with campaign results, risk trends, department breakdowns, and executive recommendations.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center fade-up">
+      <a href="features.html" class="btn-ghost px-6 py-3">
+        View all features <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     HOW IT WORKS
+================================================================ -->
+<section id="how-it-works" class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-up">
+      <span class="badge mb-4">How It Works</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4">
+        Up and running in <span class="gradient-text">minutes</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-400 max-w-xl mx-auto">
+        No complex setup. No lengthy onboarding. Get your first phishing campaign live the same day you deploy.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Steps -->
+      <div class="space-y-2">
+        <!-- Step 1 -->
+        <div class="fade-up flex gap-6 items-start">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">1</div>
+            <div class="step-line h-12 mt-1"></div>
+          </div>
+          <div class="pb-8">
+            <h3 class="text-lg font-bold text-white mb-2">Import your employee list</h3>
+            <p class="text-slate-400 leading-relaxed">Upload a CSV or add employees manually. Segment by department to enable targeted, role-relevant phishing tests.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="fade-up delay-1 flex gap-6 items-start">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">2</div>
+            <div class="step-line h-12 mt-1"></div>
+          </div>
+          <div class="pb-8">
+            <h3 class="text-lg font-bold text-white mb-2">Choose a phishing template</h3>
+            <p class="text-slate-400 leading-relaxed">Select from 25+ built-in templates — Microsoft 365 login requests, DocuSign alerts, IT security notices, CEO wire transfer frauds, and more. Clone and customise to match your brand.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="fade-up delay-2 flex gap-6 items-start">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">3</div>
+            <div class="step-line h-12 mt-1"></div>
+          </div>
+          <div class="pb-8">
+            <h3 class="text-lg font-bold text-white mb-2">Launch your campaign</h3>
+            <p class="text-slate-400 leading-relaxed">Send now or schedule for a specific date and time. Enable recurrence to automatically repeat every 30, 60, or 90 days without lifting a finger.</p>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="fade-up delay-3 flex gap-6 items-start">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">4</div>
+            <div class="step-line h-12 mt-1"></div>
+          </div>
+          <div class="pb-8">
+            <h3 class="text-lg font-bold text-white mb-2">Training triggers automatically</h3>
+            <p class="text-slate-400 leading-relaxed">Anyone who clicks the link or enters credentials is immediately enrolled in a targeted training module. No manual step required — the loop closes itself.</p>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="fade-up delay-4 flex gap-6 items-start">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">5</div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white mb-2">Track improvement over time</h3>
+            <p class="text-slate-400 leading-relaxed">Monitor risk scores, click rates, and report rates across every department. Export board-ready PDFs and watch your organisation's resilience score climb.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual: campaign flow diagram -->
+      <div class="fade-up delay-2">
+        <div class="grad-border p-6 space-y-4">
+          <h4 class="text-sm font-semibold text-slate-400 mb-4 flex items-center gap-2"><i data-lucide="git-branch" style="width:14px;height:14px;color:#818cf8;"></i> Campaign Flow</h4>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3 p-3 rounded-xl" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-brand-500/20 text-brand-400"><i data-lucide="mail" style="width:15px;height:15px;"></i></div>
+              <div>
+                <p class="text-sm font-semibold text-white">Email delivered</p>
+                <p class="text-xs text-slate-500">Personalised, open-tracked</p>
+              </div>
+            </div>
+
+            <div class="ml-4 text-slate-600 text-xs">↓ employee clicks</div>
+
+            <div class="grid grid-cols-2 gap-3 ml-4">
+              <div class="flex items-center gap-3 p-3 rounded-xl" style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(251,191,36,0.15);"><i data-lucide="mouse-pointer-click" style="width:13px;height:13px;color:#fbbf24;"></i></div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Clicked</p>
+                  <p class="text-xs text-slate-600">Risk +0.1</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-xl" style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(16,185,129,0.15);"><i data-lucide="flag" style="width:13px;height:13px;color:#34d399;"></i></div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Reported</p>
+                  <p class="text-xs text-slate-600">Risk −0.05 🎖</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ml-4 text-slate-600 text-xs">↓ automatic response</div>
+
+            <div class="flex items-center gap-3 p-3 rounded-xl ml-4" style="background:rgba(14,165,233,0.07);border:1px solid rgba(14,165,233,0.2);">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(14,165,233,0.15);"><i data-lucide="book-open" style="width:15px;height:15px;color:#38bdf8;"></i></div>
+              <div>
+                <p class="text-sm font-semibold text-white">Training assigned</p>
+                <p class="text-xs text-slate-500">Relevant module, instantly</p>
+              </div>
+            </div>
+
+            <div class="ml-4 text-slate-600 text-xs">↓ employee completes</div>
+
+            <div class="flex items-center gap-3 p-3 rounded-xl" style="background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.2);">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(139,92,246,0.15);"><i data-lucide="trending-down" style="width:15px;height:15px;color:#a78bfa;"></i></div>
+              <div>
+                <p class="text-sm font-semibold text-white">Risk score improves</p>
+                <p class="text-xs text-slate-500">Tracked in employee portal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     TESTIMONIALS
+================================================================ -->
+<section class="py-24 bg-grid relative">
+  <div class="bg-radial-section absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-up">
+      <span class="badge mb-4">Customer Stories</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4">
+        Security teams love <span class="gradient-text">PhishDojo</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <div class="fade-up grad-border p-7">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mt-2">PhishDojo cut our click rate from 34% down to 8% in just three months. The automated training assignment is the feature that actually makes the difference — it closes the loop instantly.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.2));color:#818cf8;">JT</div>
+          <div>
+            <p class="text-sm font-semibold text-white">James Thornton</p>
+            <p class="text-xs text-slate-500">CISO, Meridian Financial</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up delay-1 grad-border p-7" style="background:rgba(99,102,241,0.05);">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mt-2">Finally, a platform that doesn't charge per seat. Our security budget actually goes toward security now. The self-hosted model was a major factor — our board required it for compliance.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:linear-gradient(135deg,rgba(16,185,129,0.3),rgba(52,211,153,0.2));color:#34d399;">SC</div>
+          <div>
+            <p class="text-sm font-semibold text-white">Sarah Chen</p>
+            <p class="text-xs text-slate-500">IT Director, Nova Healthcare</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up delay-2 grad-border p-7">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mt-2">The employee portal is a game changer. People actually check their risk score and compete to lower it. We've built a genuine security culture — something no other tool came close to achieving.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(56,189,248,0.2));color:#38bdf8;">MW</div>
+          <div>
+            <p class="text-sm font-semibold text-white">Marcus Williams</p>
+            <p class="text-xs text-slate-500">Security Manager, Apex Consulting</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     PRICING (summary — full page at pricing.html)
+================================================================ -->
+<section id="pricing" class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 fade-up">
+      <span class="badge mb-4">Pricing</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4">
+        Simple, transparent pricing
+      </h2>
+      <p class="mt-5 text-lg text-slate-400 max-w-xl mx-auto">
+        No per-seat fees. No surprise bills. Pay for the platform, not for every employee you protect.
+      </p>
+
+      <!-- Billing toggle -->
+      <div class="mt-6 inline-flex items-center gap-1 rounded-xl p-1" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+        <button id="billing-monthly" class="px-4 py-1.5 rounded-lg text-sm font-medium text-white transition-colors bg-white/10">Monthly</button>
+        <button id="billing-annual"  class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-400 transition-colors">Annual <span class="text-xs text-emerald-400 font-semibold ml-1">–20%</span></button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- Starter -->
+      <div class="fade-up card p-8 flex flex-col">
+        <div>
+          <h3 class="text-lg font-bold text-white">Starter</h3>
+          <p class="mt-1 text-sm text-slate-500">For small teams getting started with phishing awareness.</p>
+          <div class="mt-6 flex items-end gap-1">
+            <span class="text-5xl font-black text-white" data-monthly="$0" data-annual="$0">$0</span>
+            <span class="text-slate-500 mb-1">/month</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-600">Self-hosted. Forever free.</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3 flex-1">
+          <li>Up to 50 targets</li>
+          <li>5 active campaigns</li>
+          <li>25+ built-in templates</li>
+          <li>Basic analytics dashboard</li>
+          <li>Email open & click tracking</li>
+          <li>Community support</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost mt-8 justify-center">Get started free</a>
+      </div>
+
+      <!-- Professional (featured) -->
+      <div class="fade-up delay-1 pricing-featured p-8 rounded-2xl flex flex-col relative overflow-hidden">
+        <div class="absolute top-4 right-4"><span class="badge">Most Popular</span></div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Professional</h3>
+          <p class="mt-1 text-sm text-slate-400">For growing security teams that need the full platform.</p>
+          <div class="mt-6 flex items-end gap-1">
+            <span class="text-5xl font-black text-white" data-monthly="$79" data-annual="$63">$79</span>
+            <span class="text-slate-400 mb-1">/month</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Billed monthly. Cancel anytime.</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3 flex-1">
+          <li>Unlimited targets</li>
+          <li>Unlimited campaigns</li>
+          <li>AI-powered template generator</li>
+          <li>Campaign scheduling & recurrence</li>
+          <li>Employee self-service portal</li>
+          <li>Department analytics & PDF reports</li>
+          <li>Phishing report button</li>
+          <li>Priority email support</li>
+        </ul>
+        <a href="contact.html" class="btn-primary mt-8 justify-center">Start free trial</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="fade-up delay-2 card p-8 flex flex-col">
+        <div>
+          <h3 class="text-lg font-bold text-white">Enterprise</h3>
+          <p class="mt-1 text-sm text-slate-500">For large organisations with advanced compliance needs.</p>
+          <div class="mt-6 flex items-end gap-1">
+            <span class="text-5xl font-black text-white">Custom</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-600">Volume discounts available.</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3 flex-1">
+          <li>Everything in Professional</li>
+          <li>Multi-tenant / white-label</li>
+          <li>LDAP / Active Directory sync</li>
+          <li>SIEM / SOAR webhook integration</li>
+          <li>SSO (SAML 2.0 / OIDC)</li>
+          <li>Dedicated Customer Success Manager</li>
+          <li>SLA &amp; 99.9% uptime guarantee</li>
+          <li>Custom contract &amp; billing</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost mt-8 justify-center">Contact sales</a>
+      </div>
+
+    </div>
+
+    <p class="mt-8 text-center text-sm text-slate-600 fade-up">
+      All plans include a 14-day free trial. No credit card required to start. <a href="pricing.html" class="text-brand-400 hover:text-brand-300">See full comparison →</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FAQ
+================================================================ -->
+<section class="py-24 bg-grid relative">
+  <div class="bg-radial-section absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 fade-up">
+      <span class="badge mb-4">FAQ</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4">
+        Common questions
+      </h2>
+    </div>
+
+    <div class="space-y-2 fade-up">
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">Is PhishDojo really free to self-host?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes. The Starter plan is completely free when self-hosted on your own server. You only pay for the Professional or Enterprise plan if you want managed hosting, the AI template generator, unlimited campaigns, or priority support.</p>
+        </div>
+      </div>
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">How difficult is it to set up and run?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">PhishDojo is a single Python/Flask application with no external database dependencies. You can be up and running in under 15 minutes: clone the repo, configure your SMTP credentials in the UI, and you're ready to launch your first campaign.</p>
+        </div>
+      </div>
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">How realistic are the phishing templates?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Very. Templates include personalised fields like the employee's first name, department, manager email, and company name. Landing pages replicate Microsoft 365, Google, DocuSign, and IT portal login screens with full fidelity. You can also clone and customise any template.</p>
+        </div>
+      </div>
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">Does employee data stay private?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Completely. Because PhishDojo is self-hosted, all employee data — including risk scores, click history, and training records — stays on your own infrastructure. Nothing is sent to external servers. This makes PhishDojo compliant with GDPR, HIPAA, and most enterprise data governance policies.</p>
+        </div>
+      </div>
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">What makes PhishDojo different from KnowBe4 or Proofpoint?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Three key differences: (1) Self-hosted — your data never leaves your environment. (2) No per-seat pricing — you pay a flat fee regardless of how many employees you protect. (3) Full automation — the training loop, campaign recurrence, and risk scoring all run without manual intervention. At roughly 1/10th the cost.</p>
+        </div>
+      </div>
+
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm sm:text-base">Can I white-label the platform for my clients?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes. The Enterprise plan includes white-labelling, multi-tenant support, and custom domain configuration — making PhishDojo ideal for MSPs offering security awareness as a managed service to multiple clients.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="mt-8 text-center text-sm text-slate-500 fade-up">
+      Still have questions? <a href="contact.html" class="text-brand-400 hover:text-brand-300">Talk to our team →</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FINAL CTA
+================================================================ -->
+<section class="py-24">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="fade-up grad-border text-center p-12 sm:p-16 relative overflow-hidden">
+      <!-- Background glow -->
+      <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(99,102,241,0.15),transparent);"></div>
+
+      <span class="badge mb-6">Get Started Today</span>
+      <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-4 leading-tight">
+        Ready to harden your<br>
+        <span class="gradient-text">human firewall?</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-400 max-w-xl mx-auto">
+        Join hundreds of security teams using PhishDojo to reduce phishing risk, automate training, and build a culture of security awareness.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="contact.html" class="btn-primary text-base px-8 py-4">
+          Start Free Trial
+          <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+        </a>
+        <a href="contact.html#demo" class="btn-ghost text-base px-8 py-4">
+          Request a Demo
+        </a>
+      </div>
+      <p class="mt-5 text-sm text-slate-600">14-day free trial · No credit card required · Self-hosted</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="border-t" style="border-color:rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-8">
+
+      <!-- Brand -->
+      <div class="col-span-2 lg:col-span-2">
+        <a href="index.html" class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="text-lg font-bold text-white">PhishDojo</span>
+        </a>
+        <p class="text-sm text-slate-500 leading-relaxed max-w-xs">Enterprise phishing simulation and security awareness training. Self-hosted. No per-seat pricing. Built for modern security teams.</p>
+        <div class="mt-5 flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-white transition-colors" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-white transition-colors" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-white transition-colors" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-4">Product</h4>
+        <ul class="space-y-3">
+          <li><a href="features.html" class="footer-link">Features</a></li>
+          <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+          <li><a href="features.html#templates" class="footer-link">Template Library</a></li>
+          <li><a href="features.html#analytics" class="footer-link">Analytics</a></li>
+          <li><a href="#" class="footer-link">Changelog</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-4">Company</h4>
+        <ul class="space-y-3">
+          <li><a href="about.html" class="footer-link">About</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+          <li><a href="#" class="footer-link">Blog</a></li>
+          <li><a href="#" class="footer-link">Careers</a></li>
+          <li><a href="#" class="footer-link">Press kit</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-4">Legal</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms of Service</a></li>
+          <li><a href="#" class="footer-link">Security</a></li>
+          <li><a href="#" class="footer-link">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-top:1px solid rgba(255,255,255,0.06);">
+      <p class="text-sm text-slate-600">&copy; 2025 PhishDojo. All rights reserved.</p>
+      <p class="text-sm text-slate-600">Built to compete with KnowBe4 &amp; Proofpoint — at a fraction of the cost.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

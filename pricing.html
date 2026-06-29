@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PhishDojo pricing — transparent, no per-seat fees. Self-hosted free tier, Professional at $79/mo, Enterprise custom pricing.">
+  <title>Pricing — PhishDojo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5' } },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+      }}
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .comp-check { color:#34d399; }
+    .comp-cross { color:#475569; }
+    .comp-row:hover td { background:rgba(255,255,255,0.02); }
+    .comp-row td { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.04); font-size:14px; }
+    .comp-row td:first-child { color:#94a3b8; }
+    .comp-row td:not(:first-child) { text-align:center; color:#64748b; }
+    .comp-head th { padding:14px 16px; font-size:13px; font-weight:600; text-align:center; color:#64748b; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .comp-head th:first-child { text-align:left; }
+    .featured-col { background:rgba(99,102,241,0.06); }
+  </style>
+</head>
+<body class="bg-[#05080f] text-slate-100 antialiased font-sans">
+
+<!-- ── Nav ── -->
+<header id="main-nav" class="fixed top-0 inset-x-0 z-50 nav-blur transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">PhishDojo</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="index.html#features" class="nav-link">Platform</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link" style="color:#f1f5f9;">Pricing</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#" class="btn-ghost btn-sm">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm">Get Started <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+      </div>
+      <button id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"><i data-lucide="menu" style="width:22px;height:22px;"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="lg:hidden border-t border-white/5 bg-[#05080f]/95">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Platform</a>
+      <a href="features.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Features</a>
+      <a href="pricing.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Pricing</a>
+      <a href="about.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">About</a>
+      <a href="contact.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Contact</a>
+      <div class="flex gap-3 mt-3 pt-3 border-t border-white/5">
+        <a href="#" class="btn-ghost btn-sm flex-1 justify-center">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="pt-32 pb-16 bg-grid relative overflow-hidden">
+  <div class="bg-radial-hero absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="badge mb-5 fade-up">Pricing</span>
+    <h1 class="fade-up delay-1 text-5xl sm:text-6xl font-black tracking-tight text-white">
+      Pay for the platform.<br><span class="gradient-text">Not per employee.</span>
+    </h1>
+    <p class="fade-up delay-2 mt-6 text-xl text-slate-400 max-w-2xl mx-auto">
+      One flat fee protects your entire workforce. No per-seat surprises. No upsell traps. Just honest pricing for security teams that have a budget to protect.
+    </p>
+
+    <!-- Toggle -->
+    <div class="fade-up delay-3 mt-8 inline-flex items-center gap-1 rounded-xl p-1" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+      <button id="billing-monthly" class="px-5 py-2 rounded-lg text-sm font-medium text-white transition-colors bg-white/10">Monthly</button>
+      <button id="billing-annual" class="px-5 py-2 rounded-lg text-sm font-medium text-slate-400 transition-colors">Annual <span class="text-xs text-emerald-400 font-semibold ml-1">Save 20%</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Plans ── -->
+<section class="pb-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- Starter -->
+      <div class="fade-up card p-8 flex flex-col">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Starter</span>
+          <h2 class="text-2xl font-black text-white mt-2">Free Forever</h2>
+          <p class="mt-2 text-sm text-slate-500">Self-hosted. Perfect for small teams and security professionals who want to run phishing simulations without a budget.</p>
+          <div class="mt-6 flex items-end gap-1.5">
+            <span class="text-6xl font-black text-white" data-monthly="$0" data-annual="$0">$0</span>
+            <span class="text-slate-500 mb-2">/month</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">Self-hosted on your own server</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3.5 flex-1">
+          <li>Up to 50 targets</li>
+          <li>5 active campaigns</li>
+          <li>25+ built-in templates</li>
+          <li>Basic analytics dashboard</li>
+          <li>Email open &amp; click tracking</li>
+          <li>Phishing report button</li>
+          <li>Community support (GitHub)</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost mt-8 justify-center w-full">Download &amp; Self-host</a>
+        <p class="text-center text-xs text-slate-600 mt-3">No signup required. Clone and run.</p>
+      </div>
+
+      <!-- Professional -->
+      <div class="fade-up delay-1 pricing-featured p-8 rounded-2xl flex flex-col relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(99,102,241,0.6),transparent);"></div>
+        <div class="absolute top-5 right-5"><span class="badge">Most Popular</span></div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-400">Professional</span>
+          <h2 class="text-2xl font-black text-white mt-2">Managed Platform</h2>
+          <p class="mt-2 text-sm text-slate-400">For growing security teams that want the full platform without managing their own infrastructure.</p>
+          <div class="mt-6 flex items-end gap-1.5">
+            <span class="text-6xl font-black text-white" data-monthly="$79" data-annual="$63">$79</span>
+            <span class="text-slate-400 mb-2">/month</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Billed monthly. Annual saves 20%.</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3.5 flex-1">
+          <li>Unlimited targets</li>
+          <li>Unlimited campaigns</li>
+          <li>All 25+ templates + new additions</li>
+          <li>Campaign scheduling &amp; recurrence</li>
+          <li>Employee self-service portal</li>
+          <li>Department analytics &amp; drilldown</li>
+          <li>PDF report export</li>
+          <li>Automated training assignment</li>
+          <li>Gamified badge system</li>
+          <li>Priority email support (24h SLA)</li>
+        </ul>
+        <a href="contact.html" class="btn-primary mt-8 justify-center w-full">Start 14-day Free Trial</a>
+        <p class="text-center text-xs text-slate-500 mt-3">No credit card required to start.</p>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="fade-up delay-2 card p-8 flex flex-col">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Enterprise</span>
+          <h2 class="text-2xl font-black text-white mt-2">Custom Pricing</h2>
+          <p class="mt-2 text-sm text-slate-500">For large organisations with advanced compliance requirements, multi-tenant deployments, or MSPs managing multiple clients.</p>
+          <div class="mt-6 flex items-end gap-1.5">
+            <span class="text-5xl font-black text-white">Custom</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">Volume discounts available for 500+ users.</p>
+        </div>
+        <ul class="check-list mt-8 space-y-3.5 flex-1">
+          <li>Everything in Professional</li>
+          <li>Multi-tenant / white-label</li>
+          <li>LDAP / Active Directory sync</li>
+          <li>SAML 2.0 / OIDC Single Sign-On</li>
+          <li>SIEM / SOAR webhook integration</li>
+          <li>REST API access</li>
+          <li>Custom phishing domains</li>
+          <li>Dedicated Customer Success Manager</li>
+          <li>SLA with 99.9% uptime guarantee</li>
+          <li>Custom contract &amp; NET-30 billing</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost mt-8 justify-center w-full">Contact Sales</a>
+        <p class="text-center text-xs text-slate-600 mt-3">Usually responds within 24 hours.</p>
+      </div>
+
+    </div>
+
+    <!-- Value prop strip -->
+    <div class="mt-10 grid sm:grid-cols-3 gap-4">
+      <div class="card p-5 flex items-center gap-4 fade-up">
+        <i data-lucide="shield-check" style="width:22px;height:22px;color:#34d399;flex-shrink:0;"></i>
+        <div><div class="text-sm font-semibold text-white">14-day free trial</div><div class="text-xs text-slate-500">No credit card. No commitment. Cancel anytime.</div></div>
+      </div>
+      <div class="card p-5 flex items-center gap-4 fade-up delay-1">
+        <i data-lucide="server" style="width:22px;height:22px;color:#818cf8;flex-shrink:0;"></i>
+        <div><div class="text-sm font-semibold text-white">Your data, your server</div><div class="text-xs text-slate-500">All plans support self-hosting. We never touch your data.</div></div>
+      </div>
+      <div class="card p-5 flex items-center gap-4 fade-up delay-2">
+        <i data-lucide="users" style="width:22px;height:22px;color:#fbbf24;flex-shrink:0;"></i>
+        <div><div class="text-sm font-semibold text-white">No per-seat pricing</div><div class="text-xs text-slate-500">Protect 50 or 5,000 employees for the same flat fee.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparison Table ── -->
+<section class="py-20 bg-grid relative overflow-x-auto">
+  <div class="bg-radial-section absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 fade-up">
+      <h2 class="text-3xl font-black tracking-tight text-white">Full feature comparison</h2>
+    </div>
+
+    <div class="fade-up card overflow-hidden">
+      <table class="w-full border-collapse">
+        <thead class="comp-head">
+          <tr style="background:rgba(255,255,255,0.02);">
+            <th class="px-4 py-5 text-left text-sm font-semibold text-slate-400 w-48">Feature</th>
+            <th class="px-4 py-5 text-sm font-semibold text-slate-400">Starter</th>
+            <th class="px-4 py-5 text-sm font-semibold text-brand-400 featured-col">Professional</th>
+            <th class="px-4 py-5 text-sm font-semibold text-slate-400">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- CAMPAIGNS -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Campaigns</td></tr>
+          <tr class="comp-row"><td>Active campaigns</td><td>5</td><td class="featured-col text-white font-semibold">Unlimited</td><td>Unlimited</td></tr>
+          <tr class="comp-row"><td>Target limit</td><td>50</td><td class="featured-col text-white font-semibold">Unlimited</td><td>Unlimited</td></tr>
+          <tr class="comp-row"><td>Campaign scheduling</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Campaign recurrence</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Template rotation</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <!-- TEMPLATES -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Templates</td></tr>
+          <tr class="comp-row"><td>Built-in templates</td><td>25+</td><td class="featured-col text-white font-semibold">25+ (growing)</td><td>25+ + Custom</td></tr>
+          <tr class="comp-row"><td>Custom templates</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Clone templates</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>AI template generator</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <!-- ANALYTICS -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Analytics & Reporting</td></tr>
+          <tr class="comp-row"><td>Basic dashboard</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Per-employee risk score</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Department drilldown</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Engagement funnel</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>PDF report export</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>REST API access</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <!-- TRAINING -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Training</td></tr>
+          <tr class="comp-row"><td>Automated training assignment</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Employee portal</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Gamified badges</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <!-- ENTERPRISE -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Enterprise</td></tr>
+          <tr class="comp-row"><td>LDAP / AD sync</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>SAML 2.0 / OIDC SSO</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Multi-tenant / white-label</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>SIEM/SOAR webhooks</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>SLA / uptime guarantee</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+          <!-- SUPPORT -->
+          <tr><td colspan="4" class="px-4 pt-5 pb-2 text-xs font-bold uppercase tracking-widest text-slate-600">Support</td></tr>
+          <tr class="comp-row"><td>Community support</td><td class="comp-check">✓</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Priority email (24h SLA)</td><td class="comp-cross">—</td><td class="featured-col comp-check">✓</td><td class="comp-check">✓</td></tr>
+          <tr class="comp-row"><td>Dedicated CSM</td><td class="comp-cross">—</td><td class="comp-cross">—</td><td class="comp-check">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-black tracking-tight text-white text-center mb-10 fade-up">Pricing FAQ</h2>
+
+    <div class="space-y-2 fade-up">
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white">What counts as a "target"?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">A target is any employee email address that receives a phishing simulation. The limit counts unique email addresses across all campaigns, not sends per campaign. If you send to the same 50 people in 10 campaigns, you have 50 targets.</p>
+        </div>
+      </div>
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white">Can I switch from self-hosted to managed?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes. Your campaign data, templates, and employee history can be migrated to managed hosting. Contact our team and we'll handle the transition with no data loss.</p>
+        </div>
+      </div>
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white">Do you offer discounts for non-profits or education?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes — we offer 50% discounts for verified non-profits and educational institutions. Contact us with proof of status and we'll apply the discount to any paid plan.</p>
+        </div>
+      </div>
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white">What payment methods do you accept?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">We accept all major credit cards via Stripe. Enterprise plans can be invoiced on NET-30 terms. Annual plans can be paid by bank transfer on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-4 text-center fade-up">
+    <h2 class="text-3xl font-black tracking-tight text-white mb-4">Still deciding?</h2>
+    <p class="text-slate-400 mb-8">Talk to our team. We'll help you find the right plan for your org size, compliance requirements, and budget.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="contact.html" class="btn-primary px-8 py-3.5">Talk to Sales <i data-lucide="arrow-right" style="width:16px;height:16px;"></i></a>
+      <a href="features.html" class="btn-ghost px-8 py-3.5">Explore Features</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t" style="border-color:rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2 text-sm font-semibold text-white">
+      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#4f46e5);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      PhishDojo
+    </a>
+    <div class="flex gap-6">
+      <a href="features.html" class="footer-link">Features</a>
+      <a href="pricing.html" class="footer-link">Pricing</a>
+      <a href="about.html" class="footer-link">About</a>
+      <a href="contact.html" class="footer-link">Contact</a>
+    </div>
+    <p class="text-sm text-slate-600">&copy; 2025 PhishDojo</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

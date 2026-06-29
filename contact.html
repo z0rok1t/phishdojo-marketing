@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with the PhishDojo team — request a demo, ask about pricing, or start your free trial.">
+  <title>Contact — PhishDojo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5' } },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+      }}
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#05080f] text-slate-100 antialiased font-sans">
+
+<!-- ── Nav ── -->
+<header id="main-nav" class="fixed top-0 inset-x-0 z-50 nav-blur transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">PhishDojo</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="index.html#features" class="nav-link">Platform</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link" style="color:#f1f5f9;">Contact</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#" class="btn-ghost btn-sm">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm">Get Started <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+      </div>
+      <button id="nav-toggle" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"><i data-lucide="menu" style="width:22px;height:22px;"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="lg:hidden border-t border-white/5 bg-[#05080f]/95">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      <a href="index.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Platform</a>
+      <a href="features.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Features</a>
+      <a href="pricing.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Pricing</a>
+      <a href="about.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">About</a>
+      <a href="contact.html" class="nav-link px-3 py-2.5 rounded-lg hover:bg-white/5">Contact</a>
+      <div class="flex gap-3 mt-3 pt-3 border-t border-white/5">
+        <a href="#" class="btn-ghost btn-sm flex-1 justify-center">Log in</a>
+        <a href="contact.html" class="btn-primary btn-sm flex-1 justify-center">Get Started</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="pt-32 pb-16 bg-grid relative overflow-hidden">
+  <div class="bg-radial-hero absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="badge mb-5 fade-up">Get in Touch</span>
+    <h1 class="fade-up delay-1 text-5xl sm:text-6xl font-black tracking-tight text-white">
+      Let's talk <span class="gradient-text">security</span>
+    </h1>
+    <p class="fade-up delay-2 mt-5 text-xl text-slate-400">
+      Start your free trial, request a demo, ask about pricing — or just say hello. Our team responds within 24 hours.
+    </p>
+  </div>
+</section>
+
+<!-- ── Contact content ── -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-5 gap-10">
+
+      <!-- Left: Contact info + options -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Quick actions -->
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-4 uppercase tracking-widest">What can we help with?</h3>
+          <div class="space-y-3">
+            <a href="#contact-form" id="btn-trial" class="contact-option-btn card p-4 flex items-center gap-4 w-full text-left cursor-pointer hover:border-brand-500/50 transition-all group active-option">
+              <div class="feature-icon" style="width:40px;height:40px;flex-shrink:0;"><i data-lucide="rocket" style="width:18px;height:18px;"></i></div>
+              <div><div class="text-sm font-semibold text-white">Start free trial</div><div class="text-xs text-slate-500">Get set up in under 15 minutes</div></div>
+              <i data-lucide="chevron-right" class="ml-auto text-slate-600 group-hover:text-brand-400 transition-colors" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="#demo" id="btn-demo" class="contact-option-btn card p-4 flex items-center gap-4 w-full text-left cursor-pointer hover:border-brand-500/50 transition-all group">
+              <div class="feature-icon sky" style="width:40px;height:40px;flex-shrink:0;"><i data-lucide="play-circle" style="width:18px;height:18px;"></i></div>
+              <div><div class="text-sm font-semibold text-white">Request a demo</div><div class="text-xs text-slate-500">See PhishDojo in action (30 min)</div></div>
+              <i data-lucide="chevron-right" class="ml-auto text-slate-600 group-hover:text-brand-400 transition-colors" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="#contact-form" id="btn-sales" class="contact-option-btn card p-4 flex items-center gap-4 w-full text-left cursor-pointer hover:border-brand-500/50 transition-all group">
+              <div class="feature-icon violet" style="width:40px;height:40px;flex-shrink:0;"><i data-lucide="briefcase" style="width:18px;height:18px;"></i></div>
+              <div><div class="text-sm font-semibold text-white">Talk to sales</div><div class="text-xs text-slate-500">Enterprise pricing &amp; custom terms</div></div>
+              <i data-lucide="chevron-right" class="ml-auto text-slate-600 group-hover:text-brand-400 transition-colors" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="#contact-form" id="btn-support" class="contact-option-btn card p-4 flex items-center gap-4 w-full text-left cursor-pointer hover:border-brand-500/50 transition-all group">
+              <div class="feature-icon emerald" style="width:40px;height:40px;flex-shrink:0;"><i data-lucide="life-buoy" style="width:18px;height:18px;"></i></div>
+              <div><div class="text-sm font-semibold text-white">Support</div><div class="text-xs text-slate-500">Technical questions or account help</div></div>
+              <i data-lucide="chevron-right" class="ml-auto text-slate-600 group-hover:text-brand-400 transition-colors" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Response time -->
+        <div class="card p-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-2 h-2 rounded-full bg-emerald-400" style="box-shadow:0 0 6px rgba(52,211,153,0.6);"></div>
+            <span class="text-sm font-semibold text-white">We're online</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm text-slate-400">
+              <i data-lucide="mail" style="width:16px;height:16px;color:#818cf8;flex-shrink:0;"></i>
+              <span>hello@phishdojo.io</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-400">
+              <i data-lucide="clock" style="width:16px;height:16px;color:#818cf8;flex-shrink:0;"></i>
+              <span>Typical reply: &lt; 24 hours</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-400">
+              <i data-lucide="globe" style="width:16px;height:16px;color:#818cf8;flex-shrink:0;"></i>
+              <span>Available globally, Mon–Fri</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social proof mini -->
+        <div class="grad-border p-5">
+          <p class="text-sm text-slate-300 leading-relaxed italic">"Got a response within 2 hours and was up and running the same afternoon. Genuinely impressed."</p>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs" style="background:rgba(99,102,241,0.2);color:#818cf8;">TH</div>
+            <div><div class="text-xs font-semibold text-white">Thomas H.</div><div class="text-xs text-slate-500">IT Security Lead</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Form -->
+      <div class="lg:col-span-3" id="contact-form-wrap">
+        <div class="grad-border p-8">
+          <h2 class="text-2xl font-bold text-white mb-6" id="form-title">Send us a message</h2>
+
+          <!-- Success state (hidden) -->
+          <div id="form-success" class="hidden text-center py-12">
+            <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center mb-5" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);">
+              <i data-lucide="check-circle" style="width:30px;height:30px;color:#34d399;"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Message received!</h3>
+            <p class="text-slate-400 max-w-sm mx-auto">We'll get back to you within 24 hours. In the meantime, feel free to explore the platform.</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+              <a href="features.html" class="btn-primary btn-sm">Explore Features</a>
+              <a href="pricing.html" class="btn-ghost btn-sm">View Pricing</a>
+            </div>
+          </div>
+
+          <!-- The form -->
+          <form id="contact-form" class="space-y-5" novalidate>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label" for="fname">First name <span class="text-rose-400">*</span></label>
+                <input type="text" id="fname" name="fname" class="form-input" placeholder="James" required>
+              </div>
+              <div>
+                <label class="form-label" for="lname">Last name <span class="text-rose-400">*</span></label>
+                <input type="text" id="lname" name="lname" class="form-input" placeholder="Thornton" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="email">Work email <span class="text-rose-400">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="james@yourcompany.com" required>
+            </div>
+
+            <div>
+              <label class="form-label" for="company">Company</label>
+              <input type="text" id="company" name="company" class="form-input" placeholder="Meridian Financial">
+            </div>
+
+            <div>
+              <label class="form-label" for="company_size">Company size</label>
+              <select id="company_size" name="company_size" class="form-input" style="cursor:pointer;">
+                <option value="" style="background:#0f1520;">Select range...</option>
+                <option value="1-50" style="background:#0f1520;">1–50 employees</option>
+                <option value="51-200" style="background:#0f1520;">51–200 employees</option>
+                <option value="201-1000" style="background:#0f1520;">201–1,000 employees</option>
+                <option value="1001-5000" style="background:#0f1520;">1,001–5,000 employees</option>
+                <option value="5000+" style="background:#0f1520;">5,000+ employees</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="subject">What are you looking for? <span class="text-rose-400">*</span></label>
+              <select id="subject" name="subject" class="form-input" style="cursor:pointer;" required>
+                <option value="" style="background:#0f1520;">Select an option...</option>
+                <option value="trial" style="background:#0f1520;">Start a free trial</option>
+                <option value="demo" style="background:#0f1520;">Request a product demo</option>
+                <option value="pricing" style="background:#0f1520;">Enterprise pricing inquiry</option>
+                <option value="msp" style="background:#0f1520;">MSP / reseller partnership</option>
+                <option value="support" style="background:#0f1520;">Technical support</option>
+                <option value="other" style="background:#0f1520;">Something else</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" name="message" class="form-input" placeholder="Tell us about your organisation, current security challenges, or anything else that would help us prepare for our conversation..."></textarea>
+            </div>
+
+            <!-- Privacy -->
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" required class="mt-1 rounded" style="accent-color:#6366f1;">
+              <span class="text-sm text-slate-400">I agree to the <a href="#" class="text-brand-400 hover:text-brand-300">Privacy Policy</a>. PhishDojo will not share your data with third parties.</span>
+            </label>
+
+            <button type="submit" class="btn-primary w-full justify-center py-3.5 text-base">
+              Send Message
+              <i data-lucide="send" style="width:17px;height:17px;"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Demo section ── -->
+<section id="demo" class="py-20 bg-grid relative">
+  <div class="bg-radial-section absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <span class="badge mb-4">Live Demo</span>
+        <h2 class="text-4xl font-black tracking-tight text-white mt-4 mb-5">See PhishDojo in action</h2>
+        <p class="text-slate-400 leading-relaxed mb-6">Our 30-minute demo covers everything: launching your first phishing campaign, reviewing results in real time, the employee portal experience, and PDF report generation. No sales pressure — just a genuine product walkthrough.</p>
+        <ul class="space-y-3">
+          <li class="flex gap-2 text-sm text-slate-400"><i data-lucide="check" style="width:16px;height:16px;color:#34d399;flex-shrink:0;margin-top:1px;"></i>Live campaign launch from zero to inbox</li>
+          <li class="flex gap-2 text-sm text-slate-400"><i data-lucide="check" style="width:16px;height:16px;color:#34d399;flex-shrink:0;margin-top:1px;"></i>Real-time click and report tracking</li>
+          <li class="flex gap-2 text-sm text-slate-400"><i data-lucide="check" style="width:16px;height:16px;color:#34d399;flex-shrink:0;margin-top:1px;"></i>Automated training assignment walkthrough</li>
+          <li class="flex gap-2 text-sm text-slate-400"><i data-lucide="check" style="width:16px;height:16px;color:#34d399;flex-shrink:0;margin-top:1px;"></i>Q&A with a security practitioner, not a salesperson</li>
+        </ul>
+      </div>
+      <div class="fade-up delay-2">
+        <!-- Demo booking widget placeholder -->
+        <div class="grad-border p-8">
+          <h3 class="text-lg font-bold text-white mb-5">Book your demo</h3>
+          <!-- Replace this placeholder with a Calendly embed or similar -->
+          <div class="rounded-xl border border-dashed flex flex-col items-center justify-center py-16 text-center" style="border-color:rgba(99,102,241,0.25);background:rgba(99,102,241,0.04);">
+            <i data-lucide="calendar" style="width:40px;height:40px;color:#818cf8;margin-bottom:16px;"></i>
+            <p class="text-sm font-semibold text-white mb-2">Calendar widget</p>
+            <p class="text-xs text-slate-500 max-w-xs">Replace this placeholder with your Calendly, Cal.com, or HubSpot booking widget embed code.</p>
+          </div>
+          <p class="text-center text-xs text-slate-500 mt-4">
+            Or email us directly at <a href="mailto:hello@phishdojo.io" class="text-brand-400 hover:text-brand-300">hello@phishdojo.io</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="py-20">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-black tracking-tight text-white text-center mb-8 fade-up">Before you reach out</h2>
+    <div class="space-y-2 fade-up">
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm">How quickly can I get started?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">The self-hosted version is running in under 15 minutes. Managed hosting accounts are provisioned same day. Submit the form above and we'll have you sending your first phishing campaign before end of day.</p>
+        </div>
+      </div>
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm">Do you offer a free trial?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes. All paid plans come with a 14-day free trial, no credit card required. The Starter plan is free forever when self-hosted.</p>
+        </div>
+      </div>
+      <div class="faq-item card overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-semibold text-white text-sm">I'm an MSP — can I manage multiple clients?</span>
+          <i data-lucide="plus" class="faq-icon shrink-0 text-slate-400 transition-transform duration-200" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="faq-body px-6 pb-5">
+          <p class="text-slate-400 text-sm leading-relaxed">Yes. The Enterprise plan supports multi-tenant deployments and white-labelling. You can run PhishDojo as a managed security awareness service for multiple clients from a single instance, or deploy per-client with white-label branding. Contact us to discuss MSP pricing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t" style="border-color:rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2 text-sm font-semibold text-white">
+      <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#4f46e5);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      PhishDojo
+    </a>
+    <div class="flex gap-6">
+      <a href="features.html" class="footer-link">Features</a>
+      <a href="pricing.html" class="footer-link">Pricing</a>
+      <a href="about.html" class="footer-link">About</a>
+      <a href="contact.html" class="footer-link">Contact</a>
+    </div>
+    <p class="text-sm text-slate-600">&copy; 2025 PhishDojo</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
